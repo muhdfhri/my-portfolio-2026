@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, X, Maximize2 } from "lucide-react";
-import CursorFollow from "@/components/ui/cursor-follow";
-import Header from "@/components/layout/header";
-import Footer from "@/components/layout/footer";
+import { ArrowLeft, ArrowUpRight, X } from "lucide-react";
+import SidebarDither from "@/components/ui/sidebar-dither";
+import FahriLLMFab from "@/components/ai/fahri-llm-fab";
 
 import { ipomasData } from "@/components/project/case-studies/ipomas";
 import { spmtData } from "@/components/project/case-studies/spmt";
@@ -115,33 +114,147 @@ function useActiveSection(sectionsList: { id: string; label: string }[]) {
   return active;
 }
 
-function SideNav({ sectionsList }: { sectionsList: { id: string; label: string }[] }) {
+function WorkSidebar({
+  project,
+  sectionsList,
+}: {
+  project: ProjectData;
+  sectionsList: { id: string; label: string }[];
+}) {
   const active = useActiveSection(sectionsList);
+  const meta = project.metadata;
+
   return (
-    <aside className="hidden md:block md:col-span-4 lg:col-span-3">
-      <div className="sticky top-24">
+    <aside className="relative flex flex-col border-b border-border/70 lg:border-b-0 lg:border-r lg:sticky lg:top-0 lg:self-start lg:h-dvh lg:overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {/* Animated irregular retro Bayer dither cloud behind top area */}
+      <SidebarDither className="absolute inset-x-0 top-0 h-36 z-0" />
+
+      {/* Back link + Project Header */}
+      <div className="relative z-10 px-6 pt-14 pb-6">
         <Link
           to="/"
-          hash="work"
-          className="group font-mono text-[15px] leading-[22.5px] text-[#8A9AAB] hover:text-[#32404F] transition inline-flex items-center gap-2 mb-10"
+          className="group hidden lg:inline-flex items-center gap-2 text-[14px] text-muted-foreground hover:text-foreground transition-colors active:scale-[0.97]"
         >
-          <span aria-hidden className="no-underline">←</span>
-          <span className="group-hover:underline">Back</span>
+          <ArrowLeft className="h-4 w-4 transition-[transform,color] duration-150 group-hover:-translate-x-0.5 group-hover:text-accent" />
+          <span>Back</span>
         </Link>
-        <ul className="space-y-2">
+        <Link
+          to="/work"
+          className="group inline-flex lg:hidden items-center gap-2 text-[14px] text-muted-foreground hover:text-foreground transition-colors active:scale-[0.97]"
+        >
+          <ArrowLeft className="h-4 w-4 transition-[transform,color] duration-150 group-hover:-translate-x-0.5 group-hover:text-accent" />
+          <span>Back</span>
+        </Link>
+
+        <p className="mt-5 text-[12px] uppercase tracking-wider text-muted-foreground">
+          {project.kicker}
+        </p>
+        <h1 className="mt-1.5 font-sans text-2xl sm:text-3xl font-medium tracking-tight text-foreground leading-tight">
+          {project.title}
+        </h1>
+      </div>
+
+      {/* Metadata */}
+      {meta && (
+        <div className="border-t border-border/70 px-6 py-5 space-y-4 text-[13px]">
+          {(meta.role || meta.timeline) && (
+            <div className="grid grid-cols-2 gap-4">
+              {meta.role && (
+                <div>
+                  <h4 className="text-[11px] uppercase tracking-wider text-muted-foreground mb-1">
+                    Role
+                  </h4>
+                  <p className="text-foreground leading-snug">{meta.role}</p>
+                </div>
+              )}
+              {meta.timeline && (
+                <div>
+                  <h4 className="text-[11px] uppercase tracking-wider text-muted-foreground mb-1">
+                    Timeline
+                  </h4>
+                  <p className="text-foreground leading-snug tabular-nums">{meta.timeline}</p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {meta.team && (
+            <div>
+              <h4 className="text-[11px] uppercase tracking-wider text-muted-foreground mb-1">
+                Team
+              </h4>
+              {Array.isArray(meta.team) ? (
+                <p className="text-foreground leading-snug">{meta.team.join(", ")}</p>
+              ) : (
+                <p className="text-foreground leading-snug">{meta.team}</p>
+              )}
+            </div>
+          )}
+
+          {meta.skills && (
+            <div>
+              <h4 className="text-[11px] uppercase tracking-wider text-muted-foreground mb-1.5">
+                Skills
+              </h4>
+              {Array.isArray(meta.skills) ? (
+                <div className="flex flex-wrap gap-1.5">
+                  {meta.skills.map((skill, i) => (
+                    <span
+                      key={i}
+                      className="rounded-full bg-muted px-2.5 py-0.5 text-[11px] text-foreground/80"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-foreground leading-snug">{meta.skills}</p>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* External project link */}
+      {meta?.link && (
+        <div className="border-t border-border/70">
+          <a
+            href={meta.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex w-full items-center justify-between px-6 py-4 text-[14px] text-foreground hover:bg-muted/50 transition-colors"
+          >
+            <span>
+              {meta.linkLabel ||
+                (meta.link.includes("github.com") ? "View Repository" : "Visit Website")}
+            </span>
+            <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-accent transition-colors" />
+          </a>
+        </div>
+      )}
+
+      {/* Section navigation (desktop) */}
+      <nav aria-label="Case study sections" className="hidden lg:block border-t border-border/70 px-6 py-5">
+        <h4 className="text-[11px] uppercase tracking-wider text-muted-foreground mb-3">
+          Contents
+        </h4>
+        <ul className="space-y-1 border-l border-border/70">
           {sectionsList.map((s) => (
             <li key={s.id}>
               <a
                 href={`#${s.id}`}
-                className={`block font-[Arial] text-[16px] leading-[24px] transition hover:underline hover:text-[#32404F] ${active === s.id ? "font-medium text-[#32404F]" : "text-[#8A9AAB]"
-                  }`}
+                className={`-ml-px block border-l-2 py-0.5 pl-3 text-[14px] leading-snug transition-colors ${
+                  active === s.id
+                    ? "border-accent font-medium text-foreground"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
+                }`}
               >
                 {s.label}
               </a>
             </li>
           ))}
         </ul>
-      </div>
+      </nav>
     </aside>
   );
 }
@@ -157,11 +270,11 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-[60px] pt-10 first:pt-0">
-      <h2 className="font-display text-3xl md:text-4xl text-foreground leading-tight mb-6">
+    <section id={id} className="scroll-mt-8 pt-10 first:pt-0">
+      <h2 className="font-sans text-2xl md:text-3xl font-medium tracking-tight text-foreground leading-tight mb-5">
         {heading}
       </h2>
-      <div className="space-y-5 text-foreground/85 leading-relaxed max-w-[65ch]">
+      <div className="space-y-5 text-foreground/85 leading-relaxed">
         {children}
       </div>
     </section>
@@ -201,31 +314,12 @@ function WorkDetail() {
 
   return (
     <div className="min-h-screen bg-background">
-      <CursorFollow>
-        <Header />
+      <main className="mx-auto w-full max-w-[1080px] lg:border-x border-border/70 grid grid-cols-1 lg:grid-cols-[340px_1fr] xl:grid-cols-[350px_1fr]">
+        <WorkSidebar project={p} sectionsList={activeSections} />
 
-        <div className="mx-auto max-w-[1400px] px-6 md:px-10 pt-12 md:pt-16 pb-32 grid grid-cols-1 md:grid-cols-12 gap-10">
-          <SideNav sectionsList={activeSections} />
-
-          {/* Mobile back link */}
-          <div className="md:hidden">
-            <Link to="/" hash="work" className="font-mono-label text-muted-foreground inline-flex items-center gap-2">
-              <span aria-hidden>←</span> Back
-            </Link>
-          </div>
-
-        <div className="col-span-1 md:col-span-8 lg:col-span-9 max-w-[65ch] [&_img]:cursor-zoom-in [&_img]:transition-transform [&_img:hover]:scale-[1.01]">
-
-          {/* Title block */}
-          <div className="font-mono-label text-muted-foreground mb-6">
-            {p.kicker.toUpperCase()}
-          </div>
-          <h1 className="font-display text-5xl md:text-7xl leading-[1.02] text-foreground">
-            {p.title}
-          </h1>
-
+        <article className="min-w-0 px-5 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10 pb-24 [&_img]:cursor-zoom-in [&_img]:transition-transform [&_img:hover]:scale-[1.01]">
           {/* Hero image/video banner */}
-          <div className="mt-12 rounded-2xl aspect-[16/9] overflow-hidden relative bg-muted border border-border/40">
+          <div className="aspect-[16/9] overflow-hidden relative bg-muted border border-border/50">
             {p.img && p.img.includes(".mp4") ? (
               <video
                 src={p.img}
@@ -240,70 +334,8 @@ function WorkDetail() {
             )}
           </div>
 
-          {/* Metadata Section (ROLE, TIMELINE, TEAM, SKILLS, LINK) */}
-          {p.metadata && (
-            <div className="mt-12 pt-8 border-t border-border/60 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 font-sans">
-              {p.metadata.role && (
-                <div>
-                  <h4 className="font-mono-label text-muted-foreground text-xs uppercase tracking-wider mb-2">ROLE</h4>
-                  <p className="text-foreground text-sm leading-relaxed">{p.metadata.role}</p>
-                </div>
-              )}
-              {p.metadata.timeline && (
-                <div>
-                  <h4 className="font-mono-label text-muted-foreground text-xs uppercase tracking-wider mb-2">TIMELINE</h4>
-                  <p className="text-foreground text-sm leading-relaxed">{p.metadata.timeline}</p>
-                </div>
-              )}
-              {p.metadata.team && (
-                <div>
-                  <h4 className="font-mono-label text-muted-foreground text-xs uppercase tracking-wider mb-2">TEAM</h4>
-                  {Array.isArray(p.metadata.team) ? (
-                    <ul className="text-foreground text-sm leading-relaxed space-y-0.5">
-                      {p.metadata.team.map((member, i) => (
-                        <li key={i}>{member}</li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="text-foreground text-sm leading-relaxed">{p.metadata.team}</p>
-                  )}
-                </div>
-              )}
-              {p.metadata.skills && (
-                <div>
-                  <h4 className="font-mono-label text-muted-foreground text-xs uppercase tracking-wider mb-2">SKILLS</h4>
-                  {Array.isArray(p.metadata.skills) ? (
-                    <ul className="text-foreground text-sm leading-relaxed space-y-0.5">
-                      {p.metadata.skills.map((skill, i) => (
-                        <li key={i}>{skill}</li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="text-foreground text-sm leading-relaxed">{p.metadata.skills}</p>
-                  )}
-                </div>
-              )}
-              {p.metadata.link && (
-                <div>
-                  <h4 className="font-mono-label text-muted-foreground text-xs uppercase tracking-wider mb-2">LINK</h4>
-                  <a
-                    href={p.metadata.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group text-foreground text-sm leading-relaxed inline-flex items-center gap-1 transition-colors hover:text-muted-foreground"
-                  >
-                    <span className="group-hover:underline underline-offset-4 font-normal">
-                      {p.metadata.linkLabel || (p.metadata.link.includes("github.com") ? "View Repository" : "Visit Website")}
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
-                </div>
-              )}
-            </div>
-          )}
-
           {/* Content */}
-          <div className="mt-20 space-y-4">
+          <div className="mt-12 space-y-4">
             {p.customSections ? (
               p.customSections.map((sec) => (
                 <Section key={sec.id} id={sec.id} eyebrow={sec.eyebrow} heading={sec.heading}>
@@ -431,18 +463,24 @@ function WorkDetail() {
           </div>
 
           {/* Bottom back */}
-          <div className="mt-24 pt-8 border-t border-border/60 flex items-center justify-between font-mono-label">
-            <Link to="/" hash="work" className="text-muted-foreground hover:text-foreground transition">
-              ← All work
+          <div className="mt-20 pt-6 border-t border-border/70 flex items-center justify-between text-[13px] text-muted-foreground">
+            <Link to="/" className="group hidden lg:inline-flex items-center gap-1.5 hover:text-foreground transition-colors">
+              <ArrowLeft className="h-3.5 w-3.5 transition-[transform,color] duration-150 group-hover:-translate-x-0.5 group-hover:text-accent" />
+              <span>All work</span>
             </Link>
-            <span className="text-muted-foreground">Thanks for reading</span>
+            <Link to="/work" className="group inline-flex lg:hidden items-center gap-1.5 hover:text-foreground transition-colors">
+              <ArrowLeft className="h-3.5 w-3.5 transition-[transform,color] duration-150 group-hover:-translate-x-0.5 group-hover:text-accent" />
+              <span>All work</span>
+            </Link>
+            <span>Thanks for reading</span>
           </div>
-        </div>
-      </div>
+        </article>
+      </main>
+
       {/* Lightbox Modal */}
       {activeImage && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md transition-all duration-300 animate-in fade-in"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md transition-opacity duration-200 animate-in fade-in"
           onClick={() => setActiveImage(null)}
         >
           <button
@@ -466,7 +504,7 @@ function WorkDetail() {
               className="w-full h-full max-h-[90vh] object-contain rounded-xl shadow-2xl"
             />
             {activeImage.alt && (
-              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-center font-mono-label text-xs text-white/90">
+              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-center text-xs text-white/90">
                 {activeImage.alt}
               </div>
             )}
@@ -474,8 +512,7 @@ function WorkDetail() {
         </div>
       )}
 
-      <Footer />
-    </CursorFollow>
-  </div>
+      <FahriLLMFab />
+    </div>
   );
 }

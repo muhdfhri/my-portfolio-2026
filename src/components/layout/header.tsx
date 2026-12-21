@@ -26,7 +26,7 @@ export default function Header() {
   const location = useLocation();
   const isHome = location.pathname === "/";
   const isWorkActive = isHome || location.pathname.startsWith("/work");
-  const isFunActive = location.pathname.startsWith("/fun");
+  const isFunActive = location.pathname.startsWith("/journey") || location.pathname.startsWith("/fun");
   const isAboutActive = location.pathname.startsWith("/about");
 
   const [isLLMOpen, setIsLLMOpen] = useState(false);
@@ -78,11 +78,11 @@ export default function Header() {
           </div>
           <div className="hidden lg:flex absolute left-1/2 items-center gap-[28px] pl-[14px] font-mono text-sm tracking-wider uppercase z-10">
             <Link
-              to="/fun"
+              to="/journey"
               className={`${isFunActive ? "text-accent hover:text-accent" : "text-muted-foreground hover:text-foreground"
                 } transition-colors whitespace-nowrap`}
             >
-              Fun Projects
+              Journey
             </Link>
             <a
               href="https://drive.google.com/file/d/1w5LXSKFqvHnXEZ4_i07ZaaejmPPaoqhH/view?usp=sharing"
@@ -200,7 +200,7 @@ export default function Header() {
                 </Link>
               </motion.div>
 
-              {/* FUN */}
+              {/* JOURNEY */}
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -208,11 +208,11 @@ export default function Header() {
                 className="w-full flex justify-center"
               >
                 <Link
-                  to="/fun"
+                  to="/journey"
                   onClick={() => setIsMenuOpen(false)}
                   className="group inline-flex items-center text-4xl sm:text-6xl md:text-7xl font-display font-medium text-foreground hover:text-accent transition-colors"
                 >
-                  <span>FUN PROJECTS</span>
+                  <span>JOURNEY</span>
                 </Link>
               </motion.div>
 

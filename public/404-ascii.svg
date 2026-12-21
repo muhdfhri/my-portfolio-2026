@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" fill="none">
+  <defs>
+    <linearGradient id="g404" x1="0" y1="0" x2="640" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="50%" stop-color="#cbd5e1" />
+      <stop offset="100%" stop-color="#f3680f" />
+    </linearGradient>
+  </defs>
+  <!-- Left "4" -->
+  <path
+    d="M150 30 H196 V148 H222 V188 H196 V230 H150 V188 H46 V146 L150 30 Z M150 148 V92 L100 148 H150 Z"
+    fill="url(#g404)"
+  />
+  <!-- Center "0" -->
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M320 26 C376 26 410 64 410 130 C410 196 376 234 320 234 C264 234 230 196 230 130 C230 64 264 26 320 26 Z M320 70 C292 70 278 92 278 130 C278 168 292 190 320 190 C348 190 362 168 362 130 C362 92 348 70 320 70 Z"
+    fill="url(#g404)"
+  />
+  <!-- Right "4" -->
+  <path
+    d="M522 30 H568 V148 H594 V188 H568 V230 H522 V188 H418 V146 L522 30 Z M522 148 V92 L472 148 H522 Z"
+    fill="url(#g404)"
+  />
+</svg>
+
