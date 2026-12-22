@@ -1,16 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, X } from "lucide-react";
 import PortfolioSidebar from "@/components/layout/portfolio-sidebar";
 import ParticleScroll, { type ParticleScrollOptions } from "@/components/canvasui/ParticleScroll";
 import FahriLLMFab from "@/components/ai/fahri-llm-fab";
-import img1 from "@/assets/journey/1.jpg";
-import img2 from "@/assets/journey/2.jpg";
+import img1 from "@/assets/journey/1.webp";
+import img2 from "@/assets/journey/2.webp";
 import vid3 from "@/assets/journey/3.mp4";
-import img4_1 from "@/assets/journey/4-1.jpg";
-import img4_2 from "@/assets/journey/4-2.jpg";
-import img4_3 from "@/assets/journey/4-3.jpg";
-import img4 from "@/assets/journey/4.jpeg";
+import img4_1 from "@/assets/journey/4-1.webp";
+import img4_2 from "@/assets/journey/4-2.webp";
+import img4_3 from "@/assets/journey/4-3.webp";
+import img4 from "@/assets/journey/4.webp";
 
 export const Route = createFileRoute("/journey")({
   component: JourneyPage,
@@ -115,11 +115,48 @@ const JOURNEY_PARTICLE_SCROLL: ParticleScrollOptions = {
   smoothing: 0.42,
 };
 
+function LazyJourneyVideo({ src }: { src: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    // Defer video fetch briefly so lightweight WebP photos finish painting first
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShouldLoad(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "120px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      src={shouldLoad ? src : undefined}
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="none"
+      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+    />
+  );
+}
+
 function MomentCard({
   item,
+  priority,
   onPreview,
 }: {
   item: JourneyMoment;
+  priority: boolean;
   onPreview: (src: string, caption: string) => void;
 }) {
   return (
@@ -133,20 +170,13 @@ function MomentCard({
         }`}
       >
         {item.videoSrc ? (
-          <video
-            src={item.videoSrc}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-          />
+          <LazyJourneyVideo src={item.videoSrc} />
         ) : item.imgSrc ? (
           <img
             src={item.imgSrc}
             alt={item.caption}
-            loading="lazy"
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
             decoding="async"
             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
           />
@@ -197,10 +227,11 @@ export default function JourneyPage() {
 
               {/* Irregular masonry photo & video grid */}
               <div className="columns-1 sm:columns-2 gap-3">
-                {JOURNEY_MOMENTS.map((item) => (
+                {JOURNEY_MOMENTS.map((item, idx) => (
                   <MomentCard
                     key={item.id}
                     item={item}
+                    priority={idx < 3}
                     onPreview={(src, caption) => setPreview({ src, caption })}
                   />
                 ))}
