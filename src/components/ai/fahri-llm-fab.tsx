@@ -1,5 +1,5 @@
 import { useState } from "react";
-import aiImg from "@/assets/chat-ai.png";
+import aiImg from "@/assets/common/chat-ai.png";
 import FahriLLMDrawer from "@/components/ai/fahri-llm-drawer";
 
 /** Floating AI assistant trigger, pinned to the bottom-right corner of the viewport. */

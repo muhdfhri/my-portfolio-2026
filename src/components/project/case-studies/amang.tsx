@@ -1,10 +1,10 @@
 import React from "react";
-import amangImg from "@/assets/Amang.jpeg";
-import amangVid from "@/assets/gif/amang.mp4";
-import amang2Vid from "@/assets/gif/amang2.mp4";
-import amang3Vid from "@/assets/gif/amang3.mp4";
-import notifKirimImg from "@/assets/notif-kirim.png";
-import notifEmailImg from "@/assets/notif-email.jpeg";
+import amangImg from "@/assets/work/amang/amang.jpeg";
+import amangVid from "@/assets/work/amang/amang.mp4";
+import amang2Vid from "@/assets/work/amang/amang2.mp4";
+import amang3Vid from "@/assets/work/amang/amang3.mp4";
+import notifKirimImg from "@/assets/work/amang/notif-kirim.png";
+import notifEmailImg from "@/assets/work/amang/notif-email.jpeg";
 
 export const amangData = {
   title: "AMANG",

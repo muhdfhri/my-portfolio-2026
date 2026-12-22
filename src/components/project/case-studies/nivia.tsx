@@ -1,8 +1,8 @@
 import React from "react";
-import niviaImg from "@/assets/Nivia.png";
-import nivia2Img from "@/assets/nivia2.png";
-import nivia3Img from "@/assets/nivia3.png";
-import niviaVid from "@/assets/gif/nivia.mp4";
+import niviaImg from "@/assets/work/nivia/nivia.png";
+import nivia2Img from "@/assets/work/nivia/nivia2.png";
+import nivia3Img from "@/assets/work/nivia/nivia3.png";
+import niviaVid from "@/assets/work/nivia/nivia.mp4";
 
 export const niviaData = {
   title: "Nivia Hotel",

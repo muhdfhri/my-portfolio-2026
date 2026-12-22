@@ -1,6 +1,6 @@
 import React from "react";
-import sinoratVideo from "@/assets/video/sinorat.mp4";
-import sosialisasiVid from "@/assets/video/sosialisasi-sinorat.mp4";
+import sinoratVideo from "@/assets/work/sinorat/sinorat.mp4";
+import sosialisasiVid from "@/assets/work/sinorat/sosialisasi-sinorat.mp4";
 
 export const sinoratData = {
   title: "SINORAT",

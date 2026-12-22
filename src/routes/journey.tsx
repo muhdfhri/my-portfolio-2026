@@ -4,27 +4,30 @@ import { ArrowLeft, X } from "lucide-react";
 import PortfolioSidebar from "@/components/layout/portfolio-sidebar";
 import ParticleScroll, { type ParticleScrollOptions } from "@/components/canvasui/ParticleScroll";
 import FahriLLMFab from "@/components/ai/fahri-llm-fab";
-import pksVideo from "@/assets/journey/pks.mp4";
-import journeyVideo from "@/assets/video/journey.mp4";
-import img1 from "@/assets/journey/journey1/img1.jpeg";
-import img2 from "@/assets/journey/journey1/img2.jpeg";
+import img1 from "@/assets/journey/1.jpg";
+import img2 from "@/assets/journey/2.jpg";
+import vid3 from "@/assets/journey/3.mp4";
+import img4_1 from "@/assets/journey/4-1.jpg";
+import img4_2 from "@/assets/journey/4-2.jpg";
+import img4_3 from "@/assets/journey/4-3.jpg";
+import img4 from "@/assets/journey/4.jpeg";
 
 export const Route = createFileRoute("/journey")({
   component: JourneyPage,
   head: () => ({
     meta: [
       { title: "Journey - Muhammad Fahri" },
-      { name: "description", content: "Hackathons, site visits, deployments, and field moments by Muhammad Fahri." },
+      { name: "description", content: "On-site deployments, briefings, and field testing moments by Muhammad Fahri." },
       { property: "og:title", content: "Journey - Muhammad Fahri" },
-      { property: "og:description", content: "Hackathons, site visits, deployments, and field moments by Muhammad Fahri." },
+      { property: "og:description", content: "On-site deployments, briefings, and field testing moments by Muhammad Fahri." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://muhammadfahri.my.id/journey" },
       { property: "og:image", content: "https://muhammadfahri.my.id/foto.jpg" },
       { property: "og:image:secure_url", content: "https://muhammadfahri.my.id/foto.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Journey - Muhammad Fahri" },
-      { property: "twitter:description", content: "Hackathons, site visits, deployments, and field moments by Muhammad Fahri." },
-      { name: "twitter:image", content: "https://muhammadfahri.my.id/foto.jpg" },
+      { property: "twitter:description", content: "On-site deployments, briefings, and field testing moments by Muhammad Fahri." },
+      { property: "twitter:image", content: "https://muhammadfahri.my.id/foto.jpg" },
     ],
   }),
 });
@@ -40,44 +43,60 @@ export interface JourneyMoment {
 
 const JOURNEY_MOMENTS: JourneyMoment[] = [
   {
-    id: "pks-commissioning",
-    caption: "Mobile App Security Module Commissioning",
-    description: "On-site installation and field testing at palm oil mill for IPOMAS — Mewah Group.",
-    videoSrc: pksVideo,
-    aspectClass: "aspect-[9/14]",
-  },
-  {
-    id: "field-deployment",
-    caption: "Industrial Site Visit & System Rollout",
-    description: "Coordinating live deployment and verifying operational workflows directly on site.",
+    id: "briefing-gm-mewah-kip",
+    caption: "Briefing with GM of Mewah Group - PT Kencana Inti Perkasa",
+    description:
+      "Pre-implementation briefing with Mewah Group General Manager, Mr. Ronny Wong, ahead of the Security Module rollout at PT Kencana Inti Perkasa.",
     imgSrc: img1,
     aspectClass: "aspect-[4/3]",
   },
   {
-    id: "engineering-reel",
-    caption: "Late Nights & Technical Explorations",
-    description: "Snapshots from building enterprise tools, prototypes, and field integrations.",
-    videoSrc: journeyVideo,
-    aspectClass: "aspect-[16/10]",
+    id: "pengujian-patrol-kip",
+    caption: "Mobile App Patrol Map Testing - PT Kencana Inti Perkasa",
+    description:
+      "Hands-on field testing of the GPS Patrol Map mobile app with the operational team at PT Kencana Inti Perkasa.",
+    videoSrc: vid3,
+    aspectClass: "aspect-[9/14]",
   },
   {
-    id: "mill-inspection",
-    caption: "On-Site Hardware & Network Verification",
-    description: "Testing mobile app connectivity and checkpoint flows across factory zones.",
+    id: "implementasi-patrol-kip",
+    caption: "Security Module Patrol Map Implementation - PT KIP",
+    description:
+      "On-site implementation and live verification of the Security Module Patrol Map at PT Kencana Inti Perkasa.",
     imgSrc: img2,
     aspectClass: "aspect-[4/5]",
   },
   {
-    id: "upcoming-1",
-    caption: "Coming Soon",
-    description: "Next field note & engineering milestone.",
-    aspectClass: "aspect-square",
+    id: "pengujian-patrol-skl",
+    caption: "Mobile App Patrol Map Testing - PT Simpang Kanan Lestarindo",
+    description:
+      "On-site field testing of the Patrol Map mobile application at PT Simpang Kanan Lestarindo (Mewah Group).",
+    imgSrc: img4_1,
+    aspectClass: "aspect-[4/3]",
   },
   {
-    id: "upcoming-2",
-    caption: "Coming Soon",
-    description: "Next hackathon, workshop, or deployment snapshot.",
-    aspectClass: "aspect-[16/10]",
+    id: "monitoring-security-patrol",
+    caption: "Live Security Patrol Monitoring",
+    description:
+      "Real-time monitoring of security patrol checkpoints through the Web Monitoring Security Control Center.",
+    imgSrc: img4_2,
+    aspectClass: "aspect-[4/5]",
+  },
+  {
+    id: "briefing-finalisasi-skl",
+    caption: "Security Module Finalization Briefing - PT Simpang Kanan Lestarindo",
+    description:
+      "Finalization briefing on the Security Module rollout at PT Simpang Kanan Lestarindo with Mr. Nyuhardi (Mewah Group PT SKL Project PIC).",
+    imgSrc: img4_3,
+    aspectClass: "aspect-[4/3]",
+  },
+  {
+    id: "dokumentasi-tim",
+    caption: "Documentation with My Team",
+    description:
+      "On-site group documentation with the team following system implementation and field testing.",
+    imgSrc: img4,
+    aspectClass: "aspect-[4/3]",
   },
 ];
 
@@ -103,8 +122,6 @@ function MomentCard({
   item: JourneyMoment;
   onPreview: (src: string, caption: string) => void;
 }) {
-  const hasMedia = Boolean(item.videoSrc || item.imgSrc);
-
   return (
     <figure className="group break-inside-avoid mb-3.5">
       <div
@@ -133,21 +150,11 @@ function MomentCard({
             decoding="async"
             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
           />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center">
-            <span className="text-[11px] uppercase tracking-wider text-muted-foreground/50">
-              Archive
-            </span>
-          </div>
-        )}
+        ) : null}
       </div>
 
       <figcaption className="mt-2.5 space-y-0.5">
-        <h2
-          className={`text-[14px] font-medium leading-snug ${
-            hasMedia ? "text-foreground" : "text-muted-foreground/70"
-          }`}
-        >
+        <h2 className="text-[14px] font-medium leading-snug text-foreground">
           {item.caption}
         </h2>
         <p className="text-[12.5px] leading-relaxed text-muted-foreground">

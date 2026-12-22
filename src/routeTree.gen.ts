@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as JourneyRouteImport } from './routes/journey'
-import { Route as JourneySlugRouteImport } from './routes/journey.$slug'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 
@@ -31,11 +30,6 @@ const JourneyRoute = JourneyRouteImport.update({
   path: '/journey',
   getParentRoute: () => rootRouteImport,
 } as any)
-const JourneySlugRoute = JourneySlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => JourneyRoute,
-} as any)
 const WorkIndexRoute = WorkIndexRouteImport.update({
   id: '/work/',
   path: '/work/',
@@ -50,16 +44,14 @@ const WorkSlugRoute = WorkSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/journey': typeof JourneyRouteWithChildren
-  '/journey/$slug': typeof JourneySlugRoute
+  '/journey': typeof JourneyRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work/': typeof WorkIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/journey': typeof JourneyRouteWithChildren
-  '/journey/$slug': typeof JourneySlugRoute
+  '/journey': typeof JourneyRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work': typeof WorkIndexRoute
 }
@@ -67,31 +59,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/journey': typeof JourneyRouteWithChildren
-  '/journey/$slug': typeof JourneySlugRoute
+  '/journey': typeof JourneyRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work/': typeof WorkIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    '/' | '/about' | '/journey' | '/journey/$slug' | '/work/$slug' | '/work/'
+  fullPaths: '/' | '/about' | '/journey' | '/work/$slug' | '/work/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/journey' | '/journey/$slug' | '/work/$slug' | '/work'
-  id:
-    | '__root__'
-    | '/'
-    | '/about'
-    | '/journey'
-    | '/journey/$slug'
-    | '/work/$slug'
-    | '/work/'
+  to: '/' | '/about' | '/journey' | '/work/$slug' | '/work'
+  id: '__root__' | '/' | '/about' | '/journey' | '/work/$slug' | '/work/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  JourneyRoute: typeof JourneyRouteWithChildren
+  JourneyRoute: typeof JourneyRoute
   WorkSlugRoute: typeof WorkSlugRoute
   WorkIndexRoute: typeof WorkIndexRoute
 }
@@ -119,13 +102,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JourneyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/journey/$slug': {
-      id: '/journey/$slug'
-      path: '/$slug'
-      fullPath: '/journey/$slug'
-      preLoaderRoute: typeof JourneySlugRouteImport
-      parentRoute: typeof JourneyRoute
-    }
     '/work/': {
       id: '/work/'
       path: '/work'
@@ -143,21 +119,10 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface JourneyRouteChildren {
-  JourneySlugRoute: typeof JourneySlugRoute
-}
-
-const JourneyRouteChildren: JourneyRouteChildren = {
-  JourneySlugRoute: JourneySlugRoute,
-}
-
-const JourneyRouteWithChildren =
-  JourneyRoute._addFileChildren(JourneyRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  JourneyRoute: JourneyRouteWithChildren,
+  JourneyRoute: JourneyRoute,
   WorkSlugRoute: WorkSlugRoute,
   WorkIndexRoute: WorkIndexRoute,
 }

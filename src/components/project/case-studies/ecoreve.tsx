@@ -1,7 +1,7 @@
 import React from "react";
-import ecoreveImg from "@/assets/ecoreve.png";
-import ecoreve2Img from "@/assets/ecoreve2.png";
-import ecoreve3Img from "@/assets/ecoreve3.png";
+import ecoreveImg from "@/assets/work/ecoreve/ecoreve.png";
+import ecoreve2Img from "@/assets/work/ecoreve/ecoreve2.png";
+import ecoreve3Img from "@/assets/work/ecoreve/ecoreve3.png";
 
 export const ecoreveData = {
   title: "EcoReve",

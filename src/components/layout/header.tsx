@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "motion/react";
 import { X, ArrowUpRight } from "lucide-react";
-import aiImg from "@/assets/chat-ai.png";
+import aiImg from "@/assets/common/chat-ai.png";
 import FahriLLMDrawer from "@/components/ai/fahri-llm-drawer";
 
 // 3x3 Grid Waffle Menu Icon

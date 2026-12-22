@@ -11,7 +11,7 @@ import {
   SiTypescript,
 } from "react-icons/si";
 import SidebarDither from "@/components/ui/sidebar-dither";
-import fotoImg from "@/assets/foto.jpg";
+import fotoImg from "@/assets/common/foto.jpg";
 
 const experience: { year: string; company: string; role: string; href?: string }[] = [
   { year: "May 2026", company: "PT Premier Engineering Indonesia", role: "Full-Stack Developer", href: "https://www.premier-engineering.co.id/" },
@@ -329,10 +329,10 @@ export default function PortfolioSidebar({ className = "" }: { className?: strin
           <AsciiScrambleText text="Let's make something." />
         </p>
         <a
-          href="mailto:halo@muhammadfahri.my.id"
+          href="mailto:hello@muhammadfahri.my.id"
           className="group inline-flex items-center gap-1 text-[12px] lg:text-[11.5px] text-muted-foreground hover:text-accent underline decoration-border hover:decoration-accent underline-offset-4 transition-[color,text-decoration-color]"
         >
-          <span>halo@muhammadfahri.my.id</span>
+          <span>hello@muhammadfahri.my.id</span>
           <ArrowUpRight className="h-3 w-3 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </a>
       </div>

@@ -29,7 +29,7 @@ Muhammad Fahri is a Software Engineer & Full-Stack Developer based in Medan, Ind
 - Previously: IT Development at Kantor Wilayah Direktorat Jenderal Imigrasi Sumatera Utara (Nov 2025 – May 2026)
 - Previously: IT & Database at Yayasan Mentari Meraki Asa via MSIB Kampus Merdeka / Bakrie Center Foundation (Feb 2024 – Jan 2025)
 - Location: Medan, North Sumatra, Indonesia
-- Email: halo@muhammadfahri.my.id
+- Email: hello@muhammadfahri.my.id
 - Portfolio: https://muhammadfahri.my.id (sections: Work, About, Journey, Experience, Connect, Stack)
 - LinkedIn: https://www.linkedin.com/in/muhdfhri/
 - GitHub: https://github.com/muhdfhri
@@ -97,27 +97,26 @@ Database, Security & Infrastructure:
 
 ---
 
-## PROJECT 1: IPOMAS — Palm Oil SCADA & Digitalization
+## PROJECT 1: IPOMAS — Palm Oil SCADA, Mobile Operations & Security Module
 
 Client: PT Premier Engineering Indonesia
-Timeline: May – Aug 2026
-Scale: Deployed across 4 Mewah Group palm oil mills (SKL, PIS, KIP, ADS), North Sumatra
+Role: Full-Stack Web & Mobile Developer
+Timeline: May 2026 – Present
+Production Scale: Security Module deployed in production across 3 industrial sites — PT Kencana Inti Perkasa (Mewah Group), PT Simpang Kanan Lestarindo (Mewah Group), and Victorindo Group (Victorindo Fumo Nusantara)
 
-Problem: Mills had no centralized real-time monitoring, relied on manual paper logging, and lacked coordination between Security, Operator, and Maintenance teams.
+Problem: Mills had no centralized real-time monitoring, relied on manual paper logging and physical patrol books, and lacked coordination between Security, Operator, and Maintenance teams.
 
 Solution:
-- Web SCADA dashboard: React.js frontend streaming real-time sensor data (temperature, pressure, flow rate, alarms) from 13 process stations (starting with Sterilizer and Boiler) via WebSocket.
-- Data pipeline: PLC sensors → HMI controllers → Serial/Modbus → Node.js backend → WebSocket → React.js dashboard
-- Mobile Mewah (Flutter app): Role-based flows for Security (GPS-tracked patrols, geofence checkpoints), Operator (ticket review, PM checklists), Maintenance (work order claiming, repair reporting)
-- Dual real-time pathways: WebSocket for in-app updates + Firebase Cloud Messaging (FCM) for background alerts
-- Offline-first architecture: Local caching keeps field operations functional under unstable connectivity
-- Multi-tenant scaling: White-labeled, multi-tenant platform with per-site theming, isolated database instances per mill
-- Executive Command Center: Group-level dashboard giving Mewah Group leadership consolidated performance visibility across all 4 mills
+- Role-based Flutter mobile app with Riverpod for Operator, Maintenance, and Security roles, featuring GPS-based geofenced patrol tracking, checkpoint verification, and truck queue management.
+- React/Node.js SCADA web platform streaming real-time telemetry (13 industrial process stations via PLC/HMI -> Node.js -> WebSocket), integrated with 89 live CCTV feeds and a real-time Security Control Center.
+- Dual real-time pathways: WebSocket for in-app updates + Firebase Cloud Messaging (FCM) for background alerts, with offline-first local caching for unstable field connectivity.
+- White-labeled multi-tenant branding across Core Product, Mewah Group, and Victorindo Group.
 
 Impact:
-- Real-time visibility across 13 process stations
-- Scaled into enterprise white-labeled platform adopted by 4 production facilities
-- Eliminated manual paper-based logging entirely
+- Security Module deployed across 3 active industrial sites (PT Kencana Inti Perkasa, PT Simpang Kanan Lestarindo, Victorindo Group)
+- 1,002 verified patrol checkpoints logged via GPS-based geofenced patrol maps
+- 89 live CCTV feeds integrated into the React/Node.js SCADA web platform
+- 2,504 truck queue records logged and monitored in real time across 3 sites
 
 ---
 
@@ -270,6 +269,30 @@ Solution:
 - Enterprise Security & Analytics Infrastructure: Integrated with Cloudflare Turnstile for silent spam/bot protection, Google Analytics 4 (GA4) for user interaction telemetry, Cloudflare RUM (Real User Monitoring) for performance monitoring, CDN asset delivery, and HTTP/3 protocol optimization.
 
 Tech stack: Laravel 13, Vue 3, Inertia.js, TypeScript, Tailwind CSS v4, MySQL, Leaflet GIS, Cloudflare Turnstile, Cloudflare RUM, GA4
+
+---
+
+## PROJECT 9: LAZISMU SUMATERA UTARA — Company Profile & Digital ZISWAF Donation Platform
+
+Client: Lazismu Wilayah Sumatera Utara (Islamic Philanthropy & ZISWAF Institution)
+Timeline: Nov 2026 – Dec 2026
+Role: Solo Full-Stack Software Engineer
+Repository: https://github.com/muhdfhri/lazismu-donasi
+
+Problem: Institutional branding, donor onboarding, campaign publishing, payment verification, Qurban savings tracking, and multi-branch fund distribution reporting relied on fragmented manual workflows and disconnected bank transfers across Kantor Pusat and Kantor Daerah.
+
+Solution:
+- Built two web applications: the official Lazismu Sumatera Utara Company Profile website and the Digital ZISWAF & Donation Platform.
+- Centralized online payments via DOKU Jokul (Virtual Account & QRIS) alongside manual transfer fallback, secured with HMAC-SHA256 webhook verification, atomic DB::transaction + lockForUpdate() row locking, strict amount matching, and idempotency checks.
+- Preserved multi-branch attribution (kantor_layanan_id) under a single centralized DOKU settlement account with dynamic per-menu RBAC (hak_akses_menu across developer, super_admin, amil, and donatur).
+- Delivered a donor self-service portal, dynamic Zakat calculator powered by Sharia parameters, Qurban savings tracker with mudhohi management, P2P fundraiser referral campaigns, Google OAuth 2.0 (Socialite), server-authoritative 6-digit OTP password reset via Resend SMTP, a dependency-free native PHP ZipArchive .xlsx exporter, and soft-delete archive/backup recovery.
+
+Tech stack: PHP 8.3, Laravel 13, Inertia.js v3, React 19, TypeScript, Tailwind CSS 4, Vite 8, MySQL, DOKU Jokul, Laravel Socialite, Resend SMTP, Recharts, Radix UI, PHPUnit 12
+
+Impact:
+- Unified multi-branch fundraising under a single automated DOKU settlement flow with branch-scoped reporting
+- Eliminated manual payment verification delays for Virtual Account and QRIS donations
+- Strengthened operational governance and data recovery via dynamic per-menu RBAC and soft-delete archiving
 
 ---
 

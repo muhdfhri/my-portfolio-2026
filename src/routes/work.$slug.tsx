@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, X } from "lucide-react";
 import SidebarDither from "@/components/ui/sidebar-dither";
 import FahriLLMFab from "@/components/ai/fahri-llm-fab";
 
+import { lazismuData } from "@/components/project/case-studies/lazismu";
 import { ipomasData } from "@/components/project/case-studies/ipomas";
 import { spmtData } from "@/components/project/case-studies/spmt";
 import { niviaData } from "@/components/project/case-studies/nivia";
@@ -68,6 +69,8 @@ interface ProjectData {
 
 const projectMap: Record<string, ProjectData> = {
   ...defaultStudies,
+  lazismu: lazismuData,
+  "lazismu-sumut-donasi": lazismuData,
   simpeldbi: simpelDbiData,
   "simpel-dbi": simpelDbiData,
   ecoreve: ecoreveData,

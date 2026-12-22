@@ -1,8 +1,8 @@
 import React from "react";
-import gobakkaraImg from "@/assets/gobakkara.png";
-import gobakkara2Img from "@/assets/gobakkara2.png";
-import gobakkara3Img from "@/assets/gobakkara3.png";
-import splashscreenVid from "@/assets/gif/splashscreen.mp4";
+import gobakkaraImg from "@/assets/work/gobakkara/gobakkara.png";
+import gobakkara2Img from "@/assets/work/gobakkara/gobakkara2.png";
+import gobakkara3Img from "@/assets/work/gobakkara/gobakkara3.png";
+import splashscreenVid from "@/assets/work/gobakkara/splashscreen.mp4";
 
 export const gobakkaraData = {
   title: "Gobakkara",

@@ -1,6 +1,6 @@
 import React from "react";
-import spmtImg from "@/assets/spmt.png";
-import spmt2Img from "@/assets/spmt2.png";
+import spmtImg from "@/assets/work/spmt/spmt.png";
+import spmt2Img from "@/assets/work/spmt/spmt2.png";
 
 export const spmtData = {
   title: "SPMT",

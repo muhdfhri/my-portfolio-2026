@@ -1,7 +1,7 @@
 import React from "react";
-import simpelDbiImg from "@/assets/simpel-dbi.png";
-import simpelDbi2Img from "@/assets/simpel-dbi2.png";
-import simpelDbi3Img from "@/assets/simpel-dbi3.png";
+import simpelDbiImg from "@/assets/work/simpel-dbi/simpel-dbi.png";
+import simpelDbi2Img from "@/assets/work/simpel-dbi/simpel-dbi2.png";
+import simpelDbi3Img from "@/assets/work/simpel-dbi/simpel-dbi3.png";
 
 export const simpelDbiData = {
   title: "SIMPEL DBI",

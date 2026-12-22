@@ -1,11 +1,12 @@
-import IPOMASvideo from "@/assets/video/IPOMAS.mp4";
-import SinoratVideo from "@/assets/video/sinorat.mp4";
-import AmangImg from "@/assets/Amang.jpeg";
-import gobakkaraImg from "@/assets/gobakkara.png";
-import ecoreveImg from "@/assets/ecoreve.png";
-import simpelDbiImg from "@/assets/simpel-dbi.png";
-import spmtImg from "@/assets/spmt.png";
-import niviaImg from "@/assets/Nivia.png";
+import lazismuImg from "@/assets/work/lazismu/Lazismu.png";
+import IPOMASvideo from "@/assets/work/ipomas/ipomas.mp4";
+import SinoratVideo from "@/assets/work/sinorat/sinorat.mp4";
+import AmangImg from "@/assets/work/amang/amang.jpeg";
+import gobakkaraImg from "@/assets/work/gobakkara/gobakkara.png";
+import ecoreveImg from "@/assets/work/ecoreve/ecoreve.png";
+import simpelDbiImg from "@/assets/work/simpel-dbi/simpel-dbi.png";
+import spmtImg from "@/assets/work/spmt/spmt.png";
+import niviaImg from "@/assets/work/nivia/nivia.png";
 import type { ParticleScrollOptions } from "@/components/canvasui/ParticleScroll";
 
 export interface ProjectSummary {
@@ -17,6 +18,7 @@ export interface ProjectSummary {
 }
 
 export const projects: ProjectSummary[] = [
+  { slug: "lazismu", img: lazismuImg, title: "Lazismu Sumut", meta: "Company Profile & Digital ZISWAF Platform", tag: "Platform" },
   { slug: "simpel-dbi", img: simpelDbiImg, title: "SIMPEL DBI", meta: "Immigration Village Reporting System", tag: "Web App" },
   { slug: "ecoreve", img: ecoreveImg, title: "EcoReve", meta: "Industrial Water Treatment Platform", tag: "Web App" },
   { slug: "ipomas", img: IPOMASvideo, title: "IPOMAS", meta: "Digitalization & AI Technology for the Palm Oil Industry", tag: "Platform" },
