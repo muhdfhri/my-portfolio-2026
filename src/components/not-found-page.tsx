@@ -1,14 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentType } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
-import AsciiObject from "@/components/canvasui/AsciiObject";
+import type { AsciiObjectProps } from "@/components/canvasui/AsciiObject";
 
 export default function NotFoundPage() {
-  const [mounted, setMounted] = useState(false);
+  const [AsciiComp, setAsciiComp] = useState<ComponentType<AsciiObjectProps> | null>(null);
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    let active = true;
+    import("@/components/canvasui/AsciiObject").then((mod) => {
+      if (active) setAsciiComp(() => mod.default);
+    });
+
     const sync = () => setIsDark(document.documentElement.classList.contains("dark"));
     sync();
     const observer = new MutationObserver(sync);
@@ -16,7 +20,10 @@ export default function NotFoundPage() {
       attributes: true,
       attributeFilter: ["class"],
     });
-    return () => observer.disconnect();
+    return () => {
+      active = false;
+      observer.disconnect();
+    };
   }, []);
 
   return (
@@ -26,8 +33,8 @@ export default function NotFoundPage() {
     >
       {/* Interactive 3D ASCII "404" Object */}
       <div className="relative flex h-[220px] sm:h-[280px] w-full max-w-[540px] items-center justify-center">
-        {mounted ? (
-          <AsciiObject
+        {AsciiComp ? (
+          <AsciiComp
             src="/404-ascii.svg"
             className="h-full w-full cursor-grab active:cursor-grabbing"
             cellSize={8}
