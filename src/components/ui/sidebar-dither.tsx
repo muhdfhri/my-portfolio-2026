@@ -118,7 +118,7 @@ export default function SidebarDither({
     let pointerStrength = 0;
 
     const onPointerMove = (e: PointerEvent) => {
-      if (reduced || e.pointerType === "touch") return;
+      if (reduced) return;
       const rect = canvas.getBoundingClientRect();
       const pad = 28;
       const inside =
@@ -147,6 +147,9 @@ export default function SidebarDither({
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerdown", onPointerMove, { passive: true });
+    window.addEventListener("pointerup", onPointerLeaveWindow, { passive: true });
+    window.addEventListener("pointercancel", onPointerLeaveWindow, { passive: true });
     document.addEventListener("pointerleave", onPointerLeaveWindow);
 
     const draw = (now: number) => {
@@ -294,6 +297,9 @@ export default function SidebarDither({
       motionQuery.removeEventListener("change", onMotion);
       document.removeEventListener("visibilitychange", syncVisibility);
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerdown", onPointerMove);
+      window.removeEventListener("pointerup", onPointerLeaveWindow);
+      window.removeEventListener("pointercancel", onPointerLeaveWindow);
       document.removeEventListener("pointerleave", onPointerLeaveWindow);
     };
   }, [direction]);

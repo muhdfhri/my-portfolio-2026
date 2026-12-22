@@ -127,7 +127,7 @@ function ThemeToggle() {
       onClick={toggle}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       title={dark ? "Light mode" : "Dark mode"}
-      className="flex h-7 w-7 items-center justify-center rounded-md border border-border/70 bg-muted/60 text-muted-foreground hover:border-accent/60 hover:text-accent hover:bg-muted transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.95] cursor-pointer shrink-0"
+      className="flex h-7 w-7 items-center justify-center rounded-md border border-border/70 bg-muted/60 text-muted-foreground hover:border-accent/60 hover:text-accent hover:bg-muted active:border-accent/60 active:text-accent transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.95] cursor-pointer shrink-0"
     >
       {dark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
     </button>
@@ -172,7 +172,7 @@ function AsciiScrambleText({ text, className = "" }: { text: string; className?:
   useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
 
   return (
-    <span onMouseEnter={trigger} className={className}>
+    <span onMouseEnter={trigger} onClick={trigger} className={`cursor-pointer ${className}`}>
       {state.locked}
       {state.scrambled && <span className="text-accent">{state.scrambled}</span>}
     </span>
@@ -205,8 +205,24 @@ function LocalClock() {
 
 export default function PortfolioSidebar({ className = "" }: { className?: string }) {
   const { pathname } = useLocation();
+  const isHome = pathname === "/";
   const isAbout = pathname.startsWith("/about");
   const isJourney = pathname.startsWith("/journey");
+  const [activeStack, setActiveStack] = useState<string | null>(null);
+  const [photoColor, setPhotoColor] = useState(false);
+
+  // Close active tap-tooltip when tapping anywhere else on touch devices
+  useEffect(() => {
+    if (!activeStack) return;
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target?.closest("[data-stack-item]")) {
+        setActiveStack(null);
+      }
+    };
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
+    return () => window.removeEventListener("pointerdown", onPointerDown);
+  }, [activeStack]);
 
   return (
     <aside
@@ -217,15 +233,36 @@ export default function PortfolioSidebar({ className = "" }: { className?: strin
 
       {/* Intro */}
       <div className="relative z-10 px-6 pt-20 pb-6 lg:px-5 lg:pt-9 lg:pb-3.5">
-        <Link to="/" className="inline-block" aria-label="Home">
-          <img
-            src={fotoImg}
-            alt="Muhammad Fahri"
-            width={72}
-            height={72}
-            className="no-lightbox h-[72px] w-[72px] lg:h-[52px] lg:w-[52px] object-cover grayscale ring-1 ring-transparent hover:grayscale-0 hover:ring-accent/60 transition-[filter,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
-          />
-        </Link>
+        {isHome ? (
+          <button
+            type="button"
+            onClick={() => setPhotoColor((v) => !v)}
+            aria-label="Toggle profile photo color"
+            className="inline-block cursor-pointer focus-visible:outline-none"
+          >
+            <img
+              src={fotoImg}
+              alt="Muhammad Fahri"
+              width={72}
+              height={72}
+              className={`no-lightbox h-[72px] w-[72px] lg:h-[52px] lg:w-[52px] object-cover ring-1 transition-[filter,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                photoColor
+                  ? "grayscale-0 ring-accent/60"
+                  : "grayscale ring-transparent hover:grayscale-0 hover:ring-accent/60 active:grayscale-0 active:ring-accent/60"
+              }`}
+            />
+          </button>
+        ) : (
+          <Link to="/" className="inline-block" aria-label="Home">
+            <img
+              src={fotoImg}
+              alt="Muhammad Fahri"
+              width={72}
+              height={72}
+              className="no-lightbox h-[72px] w-[72px] lg:h-[52px] lg:w-[52px] object-cover grayscale ring-1 ring-transparent hover:grayscale-0 hover:ring-accent/60 active:grayscale-0 active:ring-accent/60 transition-[filter,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
+            />
+          </Link>
+        )}
         <p className="mt-5 text-[15px] leading-[1.6] lg:mt-3 lg:text-[13.5px] lg:leading-[1.48] text-foreground">
           Muhammad Fahri is a software engineer based in Medan, Indonesia, with{" "}
           <em className="italic">2+ years of experience</em> building enterprise web and mobile applications for
@@ -243,32 +280,46 @@ export default function PortfolioSidebar({ className = "" }: { className?: strin
           </span>
           <Tooltip.Provider delayDuration={180} skipDelayDuration={300}>
             <ul className="flex flex-wrap items-center justify-end gap-2 lg:gap-1.5">
-              {stack.map(({ label, color, Icon }) => (
-                <li key={label}>
-                  <Tooltip.Root>
-                    <Tooltip.Trigger asChild>
-                      <button
-                        type="button"
-                        aria-label={label}
-                        style={{ "--brand": color } as CSSProperties}
-                        className="flex h-7 w-7 items-center justify-center rounded-md bg-neutral-950/50 text-white/65 dark:bg-white/10 dark:text-white/50 cursor-default transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-neutral-950 dark:hover:bg-white/15 hover:text-[var(--brand)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
-                      >
-                        <Icon className="h-3.5 w-3.5" aria-hidden />
-                      </button>
-                    </Tooltip.Trigger>
-                    <Tooltip.Portal>
-                      <Tooltip.Content
-                        side="top"
-                        sideOffset={7}
-                        className="stack-tooltip z-50 rounded-lg bg-accent px-2.5 py-1.5 text-[12px] font-medium leading-none text-white shadow-md select-none"
-                      >
-                        {label}
-                        <Tooltip.Arrow className="fill-accent" width={10} height={5} />
-                      </Tooltip.Content>
-                    </Tooltip.Portal>
-                  </Tooltip.Root>
-                </li>
-              ))}
+              {stack.map(({ label, color, Icon }) => {
+                const isSelected = activeStack === label;
+                return (
+                  <li key={label} data-stack-item>
+                    <Tooltip.Root
+                      open={isSelected ? true : undefined}
+                      onOpenChange={(open) => {
+                        if (!open && isSelected) setActiveStack(null);
+                      }}
+                    >
+                      <Tooltip.Trigger asChild>
+                        <button
+                          type="button"
+                          aria-label={label}
+                          aria-pressed={isSelected}
+                          onClick={() => setActiveStack((cur) => (cur === label ? null : label))}
+                          style={{ "--brand": color } as CSSProperties}
+                          className={`flex h-7 w-7 items-center justify-center rounded-md cursor-pointer transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent ${
+                            isSelected
+                              ? "bg-neutral-950 dark:bg-white/15 text-[var(--brand)] -translate-y-0.5"
+                              : "bg-neutral-950/50 text-white/65 dark:bg-white/10 dark:text-white/50 hover:bg-neutral-950 dark:hover:bg-white/15 hover:text-[var(--brand)] hover:-translate-y-0.5 active:bg-neutral-950 dark:active:bg-white/15 active:text-[var(--brand)]"
+                          }`}
+                        >
+                          <Icon className="h-3.5 w-3.5" aria-hidden />
+                        </button>
+                      </Tooltip.Trigger>
+                      <Tooltip.Portal>
+                        <Tooltip.Content
+                          side="top"
+                          sideOffset={7}
+                          className="stack-tooltip z-50 rounded-lg bg-accent px-2.5 py-1.5 text-[12px] font-medium leading-none text-white shadow-md select-none"
+                        >
+                          {label}
+                          <Tooltip.Arrow className="fill-accent" width={10} height={5} />
+                        </Tooltip.Content>
+                      </Tooltip.Portal>
+                    </Tooltip.Root>
+                  </li>
+                );
+              })}
             </ul>
           </Tooltip.Provider>
         </div>
@@ -330,7 +381,7 @@ export default function PortfolioSidebar({ className = "" }: { className?: strin
         </p>
         <a
           href="mailto:hello@muhammadfahri.my.id"
-          className="group inline-flex items-center gap-1 text-[12px] lg:text-[11.5px] text-muted-foreground hover:text-accent underline decoration-border hover:decoration-accent underline-offset-4 transition-[color,text-decoration-color]"
+          className="group inline-flex items-center gap-1 text-[12px] lg:text-[11.5px] text-muted-foreground hover:text-accent active:text-accent underline decoration-border hover:decoration-accent active:decoration-accent underline-offset-4 transition-[color,text-decoration-color]"
         >
           <span>hello@muhammadfahri.my.id</span>
           <ArrowUpRight className="h-3 w-3 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

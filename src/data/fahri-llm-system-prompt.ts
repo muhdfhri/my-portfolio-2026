@@ -277,6 +277,8 @@ Tech stack: Laravel 13, Vue 3, Inertia.js, TypeScript, Tailwind CSS v4, MySQL, L
 Client: Lazismu Wilayah Sumatera Utara (Islamic Philanthropy & ZISWAF Institution)
 Timeline: Nov 2026 – Dec 2026
 Role: Solo Full-Stack Software Engineer
+Live Donation Platform: https://donasi.lazismusumut.com/
+Live Company Profile: https://lazismusumut.com/
 Repository: https://github.com/muhdfhri/lazismu-donasi
 
 Problem: Institutional branding, donor onboarding, campaign publishing, payment verification, Qurban savings tracking, and multi-branch fund distribution reporting relied on fragmented manual workflows and disconnected bank transfers across Kantor Pusat and Kantor Daerah.

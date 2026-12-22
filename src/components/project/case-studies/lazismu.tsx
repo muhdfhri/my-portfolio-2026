@@ -20,8 +20,13 @@ export const lazismuData = {
       "DOKU Jokul Payment Gateway",
       "Google OAuth & Resend SMTP",
     ],
-    link: "https://github.com/muhdfhri/lazismu-donasi",
-    linkLabel: "View Repository",
+    link: "https://donasi.lazismusumut.com/",
+    linkLabel: "Visit Donation Platform",
+    links: [
+      { label: "Visit Donation Platform", href: "https://donasi.lazismusumut.com/" },
+      { label: "Visit Company Profile", href: "https://lazismusumut.com/" },
+      { label: "View Repository", href: "https://github.com/muhdfhri/lazismu-donasi" },
+    ],
   },
   customSections: [
     {
@@ -51,10 +56,18 @@ export const lazismuData = {
               alt="Lazismu Sumatera Utara Official Company Profile Website"
               className="w-full h-auto object-cover"
             />
-            <div className="bg-muted/40 px-4 py-2 text-xs text-muted-foreground">
+            <div className="bg-muted/40 px-4 py-2 text-xs text-muted-foreground flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono-label">
                 Web 01 — Lazismu Sumatera Utara Official Company Profile Portal
               </p>
+              <a
+                href="https://lazismusumut.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline underline-offset-4 font-medium"
+              >
+                lazismusumut.com ↗
+              </a>
             </div>
           </div>
 
@@ -64,10 +77,18 @@ export const lazismuData = {
               alt="Lazismu Sumatera Utara Digital ZISWAF & Donation Platform"
               className="w-full h-auto object-cover"
             />
-            <div className="bg-muted/40 px-4 py-2 text-xs text-muted-foreground">
+            <div className="bg-muted/40 px-4 py-2 text-xs text-muted-foreground flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono-label">
                 Web 02 — Digital ZISWAF &amp; Online Donation Platform (6 Pillars, Zakat, Infaq &amp; Qurban)
               </p>
+              <a
+                href="https://donasi.lazismusumut.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline underline-offset-4 font-medium"
+              >
+                donasi.lazismusumut.com ↗
+              </a>
             </div>
           </div>
 

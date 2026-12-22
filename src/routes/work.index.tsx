@@ -37,7 +37,7 @@ function WorkPage() {
                 to="/"
                 className="group inline-flex items-center gap-2 text-[14px] text-muted-foreground hover:text-foreground transition-colors active:scale-[0.97]"
               >
-                <ArrowLeft className="h-4 w-4 transition-[transform,color] duration-150 group-hover:-translate-x-0.5 group-hover:text-accent" />
+                <ArrowLeft className="h-4 w-4 transition-[transform,color] duration-150 group-hover:-translate-x-0.5 group-hover:text-accent group-active:-translate-x-0.5 group-active:text-accent" />
                 <span>Back</span>
               </Link>
             </div>
@@ -53,7 +53,7 @@ function WorkPage() {
                     <div className="mb-2.5 flex flex-col xs:flex-row xs:items-baseline justify-between gap-1 xs:gap-4">
                       <h2 className="flex items-center gap-2 text-foreground font-medium text-[15px] sm:text-base">
                         {p.title}
-                        <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-normal text-muted-foreground transition-colors duration-200 group-hover:bg-accent/12 group-hover:text-accent">
+                        <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-normal text-muted-foreground transition-colors duration-200 group-hover:bg-accent/12 group-hover:text-accent group-active:bg-accent/12 group-active:text-accent">
                           {p.tag}
                         </span>
                       </h2>

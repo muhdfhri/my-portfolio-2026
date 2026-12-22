@@ -57,6 +57,7 @@ export interface ProjectMetadata {
   skills?: string | string[];
   link?: string;
   linkLabel?: string;
+  links?: { label: string; href: string }[];
 }
 
 interface ProjectData {
@@ -218,23 +219,38 @@ function WorkSidebar({
         </div>
       )}
 
-      {/* External project link */}
-      {meta?.link && (
+      {/* External project links */}
+      {meta?.links && meta.links.length > 0 ? (
+        <div className="border-t border-border/70 divide-y divide-border/70">
+          {meta.links.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex w-full items-center justify-between px-6 py-3.5 text-[14px] text-foreground hover:bg-muted/50 active:bg-muted/50 transition-colors"
+            >
+              <span>{item.label}</span>
+              <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-accent group-active:text-accent transition-colors" />
+            </a>
+          ))}
+        </div>
+      ) : meta?.link ? (
         <div className="border-t border-border/70">
           <a
             href={meta.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex w-full items-center justify-between px-6 py-4 text-[14px] text-foreground hover:bg-muted/50 transition-colors"
+            className="group flex w-full items-center justify-between px-6 py-4 text-[14px] text-foreground hover:bg-muted/50 active:bg-muted/50 transition-colors"
           >
             <span>
               {meta.linkLabel ||
                 (meta.link.includes("github.com") ? "View Repository" : "Visit Website")}
             </span>
-            <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-accent transition-colors" />
+            <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-accent group-active:text-accent transition-colors" />
           </a>
         </div>
-      )}
+      ) : null}
 
       {/* Section navigation (desktop) */}
       <nav aria-label="Case study sections" className="hidden lg:block border-t border-border/70 px-6 py-5">
