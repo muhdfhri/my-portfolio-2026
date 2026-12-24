@@ -15,7 +15,7 @@ import fotoImg from "@/assets/common/foto.jpg";
 
 const experience: { year: string; company: string; role: string; href?: string }[] = [
   { year: "May 2026", company: "PT Premier Engineering Indonesia", role: "Full-Stack Developer", href: "https://www.premier-engineering.co.id/" },
-  { year: "Nov 2025", company: "Kanwil Ditjen Imigrasi Sumatera Utara", role: "IT Development", href: "https://kanwilsumut.imigrasi.go.id/" },
+  { year: "Nov 2025", company: "Kanwil Ditjen Imigrasi Sumatera Utara", role: "Full-Stack Web Developer", href: "https://kanwilsumut.imigrasi.go.id/" },
   { year: "Feb 2024", company: "Yayasan Mentari Meraki Asa", role: "IT & Database" },
 ];
 

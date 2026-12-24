@@ -316,10 +316,10 @@ export const simpelDbiData = {
         <div className="space-y-4 text-foreground/85">
           <ul className="list-disc pl-5 space-y-3 text-sm">
             <li>
-              <strong>100% Elimination of Lost Paper Logs:</strong> Successfully transitioned 171 Immigration Villages from physical logbooks to a secure, append-only digital audit trail with strict multitenant isolation.
+              <strong>Digital Audit Trail:</strong> Replacing paper logbooks across 171 Immigration Villages with an append-only digital record. 200+ active users onboarded, with rollout ongoing.
             </li>
             <li>
-              <strong>Drastic Reduction in Incident Response Cycle:</strong> Automated UPT registration (<code>REG-UPT-YYYY-XXXX</code>) and direct Inteldakim intervention dispatch significantly cut verification and field inspection cycles.
+              <strong>Streamlined Incident Response Cycle:</strong> Automated UPT registration (<code>REG-UPT-YYYY-XXXX</code>) and direct Inteldakim intervention dispatch streamlined verification and field inspection cycles.
             </li>
             <li>
               <strong>Provincial Executive Command Oversight:</strong> Empowered Regional Office Leadership with real-time geospatial risk mapping and SLA compliance scorecards across 11 UPT Immigration Offices in North Sumatra.

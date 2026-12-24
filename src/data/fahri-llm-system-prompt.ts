@@ -26,7 +26,7 @@ BEHAVIOR RULES:
 Muhammad Fahri is a Software Engineer & Full-Stack Developer based in Medan, Indonesia with 2+ years of professional experience. He specializes in building enterprise web applications and cross-platform mobile apps for government and industry that hold up in production.
 
 - Current role: Full-Stack Developer at PT Premier Engineering Indonesia (May 2026 – present)
-- Previously: IT Development at Kantor Wilayah Direktorat Jenderal Imigrasi Sumatera Utara (Nov 2025 – May 2026)
+- Previously: Full-Stack Web Developer at Kantor Wilayah Direktorat Jenderal Imigrasi Sumatera Utara (Nov 2025 – May 2026)
 - Previously: IT & Database at Yayasan Mentari Meraki Asa via MSIB Kampus Merdeka / Bakrie Center Foundation (Feb 2024 – Jan 2025)
 - Location: Medan, North Sumatra, Indonesia
 - Email: hello@muhammadfahri.my.id
@@ -107,8 +107,9 @@ Production Scale: Security Module deployed in production across 3 industrial sit
 Problem: Mills had no centralized real-time monitoring, relied on manual paper logging and physical patrol books, and lacked coordination between Security, Operator, and Maintenance teams.
 
 Solution:
-- Role-based Flutter mobile app with Riverpod for Operator, Maintenance, and Security roles, featuring GPS-based geofenced patrol tracking, checkpoint verification, and truck queue management.
-- React/Node.js SCADA web platform streaming real-time telemetry (13 industrial process stations via PLC/HMI -> Node.js -> WebSocket), integrated with 89 live CCTV feeds and a real-time Security Control Center.
+- Role-based Flutter mobile app with Riverpod for Operator, Maintenance, and Security roles, featuring live Leaflet.js patrol maps embedded via WebView, GPS-based geofenced patrol tracking, checkpoint verification, and truck queue management.
+- React/Node.js SCADA web platform streaming real-time telemetry (Siemens PLC via Snap7 -> Node.js -> WebSocket) with multi-tenant PostgreSQL schemas, integrated with 89 live CCTV feeds and a real-time Security Control Center.
+- On-premise backend microservices run behind a local reverse proxy gateway using Docker and PM2 Cluster Mode, exposed securely over HTTPS/WSS via Cloudflare Tunnel without port forwarding or VPN.
 - Dual real-time pathways: WebSocket for in-app updates + Firebase Cloud Messaging (FCM) for background alerts, with offline-first local caching for unstable field connectivity.
 - White-labeled multi-tenant branding across Core Product, Mewah Group, and Victorindo Group.
 
@@ -304,7 +305,7 @@ Impact:
 - 2024–2025: Built Gobakkara (freelance) & Nivia Hotel website (freelance)
 - 2025–2026: Built SPMT (enterprise) & AMANG (Kanwil Imigrasi Sumut)
 - Nov 2025 – Feb 2026: Built SIMPEL DBI for Kanwil Imigrasi Sumut (11 UPT Immigration Offices across North Sumatra)
-- Nov 2025 – May 2026: IT Development at Kanwil Imigrasi Sumut — SINORAT v2.0.0 + AMANG rollout
+- Nov 2025 – May 2026: Full-Stack Web Developer at Kanwil Imigrasi Sumut — SINORAT v2.0.0 + AMANG rollout
 - 2026: Built EcoReve platform for PT Premier Engineering Indonesia
 - May – Aug 2026: Software Engineer at PT Premier Engineering Indonesia — IPOMAS SCADA & Mobile Mewah (currently ongoing)
 `;

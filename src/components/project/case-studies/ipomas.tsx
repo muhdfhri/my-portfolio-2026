@@ -27,9 +27,13 @@ export const ipomasData = {
     skills: [
       "Flutter & Riverpod",
       "React & Node.js SCADA",
+      "Leaflet.js",
+      "PostgreSQL",
+      "Docker",
+      "Cloudflare Tunnel",
+      "Siemens PLC (Snap7)",
       "GPS Geofenced Patrol",
       "Live CCTV & Truck Queue",
-      "IoT/PLC Data Streaming",
     ],
     link: "https://ipomas.premier-engineering.web.id/",
   },
@@ -159,6 +163,7 @@ export const ipomasData = {
               <h4 className="font-medium text-foreground">Flutter Mobile App (Riverpod)</h4>
               <ul className="list-disc pl-4 space-y-1.5 text-muted-foreground text-xs sm:text-sm">
                 <li>Architected role-based navigation for Security, Operator, and Maintenance users.</li>
+                <li>Built live patrol maps with Leaflet.js, embedded in the Flutter app via WebView.</li>
                 <li>Implemented GPS geofenced patrol maps, checkpoint validation, and truck queue intake flows.</li>
                 <li>Built offline-first local caching with background sync and FCM push alerts.</li>
               </ul>
@@ -168,7 +173,7 @@ export const ipomasData = {
               <ul className="list-disc pl-4 space-y-1.5 text-muted-foreground text-xs sm:text-sm">
                 <li>Built the Web Security Control Center with live patrol maps, shift logs, and queue monitoring.</li>
                 <li>Integrated 89 live CCTV streams and real-time WebSocket telemetry pipelines.</li>
-                <li>Maintained REST APIs, multi-tenant MySQL schemas, and site-level white-label theming.</li>
+                <li>Maintained REST APIs, multi-tenant PostgreSQL schemas, and site-level white-label theming.</li>
               </ul>
             </div>
           </div>
@@ -183,9 +188,14 @@ export const ipomasData = {
       content: (
         <div className="space-y-5 text-foreground/85 text-sm">
           <p>
-            IPOMAS combines an industrial <strong>PLC/HMI → Node.js → WebSocket → React</strong> telemetry pipeline with
-            a <strong>Flutter + Riverpod</strong> mobile client connected via REST APIs, WebSockets, and Firebase Cloud
-            Messaging (FCM).
+            IPOMAS combines an industrial <strong>Siemens PLC (Snap7) / HMI → Node.js → WebSocket → React</strong>{" "}
+            telemetry pipeline with a <strong>Flutter + Riverpod</strong> mobile client connected via REST APIs,
+            WebSockets, and Firebase Cloud Messaging (FCM).
+          </p>
+          <p>
+            Backend microservices run behind a local reverse proxy gateway using <strong>Docker</strong> and{" "}
+            <strong>PM2 Cluster Mode</strong>. <strong>Cloudflare Tunnel</strong> provides secure HTTPS and WSS access
+            to the on-premise mill server without port forwarding or VPN.
           </p>
 
           <div className="my-4 rounded-lg overflow-hidden border border-border/60 bg-muted/20">

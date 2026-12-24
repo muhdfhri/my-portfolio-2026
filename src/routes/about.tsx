@@ -116,8 +116,8 @@ function AboutContent() {
               <p className="text-[14.5px] sm:text-[15px] text-muted-foreground leading-[1.75]">
                 Over the past 2+ years, I've scaled a government correspondence system to{" "}
                 <span className="text-foreground">10,000+ transactions</span> across 11 work units, built a real-time
-                SCADA dashboard monitoring <span className="text-foreground">13 industrial stations</span>, expanded a
-                manufacturing platform across <span className="text-foreground">4 factory sites</span>, and digitized a
+                SCADA dashboard monitoring <span className="text-foreground">13 industrial stations</span>, deployed an
+                industrial security platform across <span className="text-foreground">3 sites</span>, and digitized a
                 healthcare screening workflow with <span className="text-foreground">100+ assessments</span>.
               </p>
               <p className="text-[14.5px] sm:text-[15px] text-muted-foreground leading-[1.75]">
